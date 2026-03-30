@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<!-- saved from url=(0068)file:///C:/Users/reona/claudecode/instagram-reels-prompts/index.html -->
+<html lang="ja"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagramリール動画 汎用プロンプト 30パターン</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;background:#0a0a0a;color:#e0e0e0;line-height:1.7}
+  .header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:40px 20px;text-align:center;border-bottom:2px solid #e94560}
+  .header h1{font-size:1.8rem;color:#fff;margin-bottom:8px}
+  .header p{color:#aaa;font-size:.9rem}
+  .container{max-width:1200px;margin:0 auto;padding:20px}
+
+  /* Filters */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;padding:20px;background:#111;border-radius:12px;border:1px solid #222}
+  .filter-group{display:flex;align-items:center;gap:6px}
+  .filter-group label{font-size:.8rem;color:#888;white-space:nowrap}
+  .filter-btn{padding:6px 14px;border:1px solid #333;border-radius:20px;background:#1a1a1a;color:#ccc;font-size:.78rem;cursor:pointer;transition:all .2s}
+  .filter-btn:hover{border-color:#e94560;color:#fff}
+  .filter-btn.active{background:#e94560;border-color:#e94560;color:#fff}
+  .search-box{flex:1;min-width:200px}
+  .search-box input{width:100%;padding:8px 14px;border:1px solid #333;border-radius:20px;background:#1a1a1a;color:#fff;font-size:.85rem;outline:none}
+  .search-box input:focus{border-color:#e94560}
+  .search-box input::placeholder{color:#555}
+
+  /* Stats */
+  .stats{text-align:right;margin-bottom:16px;color:#666;font-size:.8rem}
+
+  /* Cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+  .card{background:#141414;border:1px solid #222;border-radius:12px;overflow:hidden;transition:all .3s}
+  .card:hover{border-color:#e94560;transform:translateY(-2px);box-shadow:0 8px 24px rgba(233,69,96,.15)}
+  .card.hidden{display:none}
+  .card-header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 10px;gap:8px}
+  .card-number{background:#e94560;color:#fff;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:12px;white-space:nowrap}
+  .card-title{font-size:.95rem;font-weight:600;color:#fff;flex:1}
+  .card-tags{display:flex;flex-wrap:wrap;gap:5px;padding:0 18px 12px}
+  .tag{font-size:.7rem;padding:3px 9px;border-radius:10px;font-weight:500}
+  .tag-jimaku{background:#1b3a4b;color:#5dade2}
+  .tag-bgm{background:#1b4332;color:#52be80}
+  .tag-se{background:#4a235a;color:#bb8fce}
+  .tag-person{background:#4a3728;color:#f0b27a}
+  .tag-off{background:#1a1a1a;color:#555;border:1px solid #333}
+  .card-body{padding:0 18px 14px;max-height:180px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+  .card-body::-webkit-scrollbar{width:4px}
+  .card-body::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
+  .card-body p{font-size:.82rem;color:#bbb;white-space:pre-wrap}
+  .card-footer{padding:10px 18px 14px;display:flex;gap:8px}
+  .copy-btn{flex:1;padding:10px;border:none;border-radius:8px;background:#e94560;color:#fff;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s}
+  .copy-btn:hover{background:#d63851}
+  .copy-btn.copied{background:#27ae60}
+
+  /* Common rules */
+  .common-rules{background:#141414;border:1px solid #222;border-radius:12px;padding:24px;margin-bottom:24px}
+  .common-rules h2{font-size:1.1rem;color:#e94560;margin-bottom:12px}
+  .common-rules ul{padding-left:20px}
+  .common-rules li{font-size:.85rem;color:#bbb;margin-bottom:6px}
+
+  /* Variables */
+  .variables{background:#141414;border:1px solid #222;border-radius:12px;padding:24px;margin-bottom:24px}
+  .variables h2{font-size:1.1rem;color:#e94560;margin-bottom:12px}
+  .var-table{width:100%;border-collapse:collapse}
+  .var-table th{text-align:left;padding:8px 12px;background:#1a1a1a;color:#aaa;font-size:.8rem;border-bottom:1px solid #333}
+  .var-table td{padding:8px 12px;font-size:.83rem;border-bottom:1px solid #1a1a1a}
+  .var-table code{background:#1a1a2e;color:#e94560;padding:2px 6px;border-radius:4px;font-size:.8rem}
+
+  /* Tips */
+  .tips{background:#141414;border:1px solid #222;border-radius:12px;padding:24px;margin-bottom:24px}
+  .tips h2{font-size:1.1rem;color:#e94560;margin-bottom:12px}
+  .tips li{font-size:.85rem;color:#bbb;margin-bottom:6px;list-style:none;padding-left:0}
+  .tips li::before{content:'💡 ';margin-right:4px}
+
+  /* Toast */
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:#27ae60;color:#fff;padding:12px 28px;border-radius:30px;font-size:.9rem;font-weight:600;opacity:0;transition:all .4s;z-index:999;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:600px){
+    .header h1{font-size:1.3rem}
+    .cards{grid-template-columns:1fr}
+    .filters{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Instagram リール動画 汎用プロンプト 30パターン</h1>
+  <p>どんなジャンルにも使えるテンプレート集 ─ [ジャンル] [テーマ] を書き換えるだけ</p>
+</div>
+
+<div class="container">
+
+  <!-- Variables -->
+  <div class="variables">
+    <h2>変数の置き換えガイド</h2>
+    <table class="var-table">
+      <tbody><tr><th>変数</th><th>置き換え例</th></tr>
+      <tr><td><code>[ジャンル]</code></td><td>美容、筋トレ、料理、投資、旅行、ペット など</td></tr>
+      <tr><td><code>[テーマ・タイトル]</code></td><td>朝のルーティン、初心者向け解説、おすすめ3選 など</td></tr>
+      <tr><td><code>[商品・サービス名]</code></td><td>スキンケアクリーム、オンライン講座 など</td></tr>
+      <tr><td><code>[シーン内容]</code></td><td>人物が笑顔で話す、商品を手に持つ、作業する手元 など</td></tr>
+    </tbody></table>
+  </div>
+
+  <!-- Common Rules -->
+  <div class="common-rules">
+    <h2>共通ルール（全30パターン共通）</h2>
+    <ul>
+      <li>静止画は一切使わない。すべて動画素材を使用すること</li>
+      <li>1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にすること</li>
+      <li>リアルな日本人の人物動画素材、関連する背景動画素材、内容に関連する素材をミックスすること</li>
+      <li>字幕ありのパターンは、1シーンにつき必ず1行のみ、大きめのサイズで配置すること</li>
+    </ul>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="filter-group">
+      <label>構成:</label>
+      <button class="filter-btn active" data-filter="type" data-value="all">すべて</button>
+      <button class="filter-btn" data-filter="type" data-value="シンプル解説">シンプル解説</button>
+      <button class="filter-btn" data-filter="type" data-value="ランキング形式">ランキング</button>
+      <button class="filter-btn" data-filter="type" data-value="ビフォーアフター">ビフォーアフター</button>
+      <button class="filter-btn" data-filter="type" data-value="ステップ解説">ステップ解説</button>
+      <button class="filter-btn" data-filter="type" data-value="問いかけ・共感型">問いかけ・共感型</button>
+      <button class="filter-btn" data-filter="type" data-value="アバター解説">アバター解説</button>
+      <button class="filter-btn" data-filter="type" data-value="アバター＋日本人ミックス">ミックス</button>
+    </div>
+    <div class="filter-group">
+      <label>字幕:</label>
+      <button class="filter-btn active" data-filter="jimaku" data-value="all">すべて</button>
+      <button class="filter-btn" data-filter="jimaku" data-value="あり">あり</button>
+      <button class="filter-btn" data-filter="jimaku" data-value="なし">なし</button>
+    </div>
+    <div class="filter-group">
+      <label>BGM:</label>
+      <button class="filter-btn active" data-filter="bgm" data-value="all">すべて</button>
+      <button class="filter-btn" data-filter="bgm" data-value="あり">あり</button>
+      <button class="filter-btn" data-filter="bgm" data-value="なし">なし</button>
+    </div>
+    <div class="filter-group">
+      <label>効果音:</label>
+      <button class="filter-btn active" data-filter="se" data-value="all">すべて</button>
+      <button class="filter-btn" data-filter="se" data-value="あり">あり</button>
+      <button class="filter-btn" data-filter="se" data-value="なし">なし</button>
+    </div>
+    <div class="filter-group">
+      <label>人物:</label>
+      <button class="filter-btn active" data-filter="person" data-value="all">すべて</button>
+      <button class="filter-btn" data-filter="person" data-value="日本人">日本人</button>
+      <button class="filter-btn" data-filter="person" data-value="アバター">アバター</button>
+      <button class="filter-btn" data-filter="person" data-value="アバター＋日本人">ミックス</button>
+    </div>
+  </div>
+
+  <div class="stats"><span id="count">30</span> / 30 パターン表示中</div>
+
+  <!-- Cards -->
+  <div class="cards" id="cards"><div class="card">
+      <div class="card-header">
+        <span class="card-number">#1</span>
+        <span class="card-title">シンプル解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで中央または下部に配置してください。
+
+BGMは[ジャンル]の雰囲気に合うものをつけてください。シーン切り替えのタイミングに合わせた効果音もつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="1">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#2</span>
+        <span class="card-title">シンプル解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。
+
+BGMは[ジャンル]の雰囲気に合うものをつけてください。効果音はなしにし、映像と音楽の一体感でおしゃれに仕上げてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="2">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#3</span>
+        <span class="card-title">シンプル解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。
+
+BGMはなしにし、代わりにシーン切り替え時の効果音や[ジャンル]に関連する環境音を多用して、没入感のある動画にしてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="3">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#4</span>
+        <span class="card-title">シンプル解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。
+
+BGMも効果音もなしにし、映像の切り替えテンポと字幕のメッセージ性だけで最後まで見せる、洗練されたサイレント動画にしてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="4">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#5</span>
+        <span class="card-title">シンプル解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-off">字幕なし</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はなしにし、映像の美しさを最大限に引き出してください。
+
+BGMは[ジャンル]の雰囲気に合うものをつけ、シーン切り替えのタイミングに合わせた効果音もつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="5">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#6</span>
+        <span class="card-title">シンプル解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-off">字幕なし</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕も効果音もなしにし、映像とBGMだけで世界観を作り上げる、シネマティックなショートフィルム風の動画にしてください。BGMは[ジャンル]の雰囲気に完全に合わせてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="6">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#7</span>
+        <span class="card-title">ランキング形式</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はランキング形式（例：「[ジャンル]のおすすめ3選」「やってはいけないこと5選」）にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。ランキングの順位が上がるごとに映像の迫力やスピードを上げてください。
+
+字幕はありで、ランキングの順位と内容を1シーンにつき必ず1行のみ、大きく配置してください。
+
+BGMはアップテンポなものをつけ、ランキング発表のタイミングに合わせたカウントダウン音やドラムロールなどの効果音を入れてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="7">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#8</span>
+        <span class="card-title">ランキング形式</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はランキング形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、ランキングの順位と内容を1シーンにつき必ず1行のみ、大きく配置してください。
+
+BGMはアップテンポなものをつけてください。効果音はなしにし、映像の切り替えテンポとBGMのビートでリズムを作ってください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="8">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#9</span>
+        <span class="card-title">ランキング形式</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はランキング形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、ランキングの順位と内容を1シーンにつき必ず1行のみ、大きく配置してください。
+
+BGMはなしにし、ランキング発表のたびに「ピンポン」「ドーン」などの効果音だけで緊張感とテンポを演出してください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="9">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#10</span>
+        <span class="card-title">ランキング形式</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-off">字幕なし</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はランキング形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。映像の表情や動きだけでランキングの内容が伝わるよう、素材の選定にこだわってください。
+
+字幕はなしにしてください。BGMはアップテンポなものをつけ、シーン切り替えのタイミングに合わせた効果音もつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="10">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#11</span>
+        <span class="card-title">ビフォーアフター</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はビフォーアフター形式（変化・成長・改善を見せる）にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+前半（ビフォー）はくすんだ色調・暗めの照明の動画素材を使い、後半（アフター）は明るく鮮やかな動画素材に切り替えて、視覚的なコントラストで変化を表現してください。リアルな日本人の人物動画素材と[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ配置してください。BGMは前半を落ち着いたトーン、後半をアップテンポに切り替えてください。ビフォーとアフターの切り替え時に「ドーン」という効果音を入れてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="11">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#12</span>
+        <span class="card-title">ビフォーアフター</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はビフォーアフター形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+前半（ビフォー）は暗めの色調、後半（アフター）は明るく鮮やかな色調の動画素材を使い、視覚的なコントラストで変化を表現してください。リアルな日本人の人物動画素材と[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ配置してください。BGMは前半と後半でトーンを変えてください。効果音はなしにし、映像と音楽の変化だけで感情を動かしてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="12">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#13</span>
+        <span class="card-title">ビフォーアフター</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はビフォーアフター形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+前半（ビフォー）は暗めの色調、後半（アフター）は明るく鮮やかな色調の動画素材を使い、視覚的なコントラストで変化を表現してください。リアルな日本人の人物動画素材と[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ配置してください。BGMも効果音もなしにし、映像の色調変化と字幕のメッセージ性だけで変化の大きさを伝えるサイレント動画にしてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="13">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#14</span>
+        <span class="card-title">ビフォーアフター</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-off">字幕なし</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はビフォーアフター形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+前半（ビフォー）は暗めの色調、後半（アフター）は明るく鮮やかな色調の動画素材を使い、視覚的なコントラストで変化を表現してください。リアルな日本人の人物動画素材と[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕も効果音もなしにし、映像の変化とBGMのトーンの変化だけで感情を動かすシネマティックな動画にしてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="14">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#15</span>
+        <span class="card-title">ステップ解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はステップ解説形式（STEP1・STEP2・STEP3…と手順を追って説明）にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+各ステップに対応するリアルな日本人の人物動画素材（作業・実演シーン）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、各ステップの内容を1シーンにつき必ず1行のみ、大きく配置してください。BGMは軽快なものをつけ、次のステップに移るタイミングに合わせた「ポン」「ピコン」などの効果音をつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="15">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#16</span>
+        <span class="card-title">ステップ解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はステップ解説形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+各ステップに対応するリアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、各ステップの内容を1シーンにつき必ず1行のみ、大きく配置してください。BGMはなしにし、ステップが進むたびに「ポン」「ピコン」などの効果音だけでリズムを作ってください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="16">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#17</span>
+        <span class="card-title">ステップ解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はステップ解説形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+各ステップに対応するリアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、各ステップの内容を1シーンにつき必ず1行のみ、大きく配置してください。BGMは軽快なものをつけてください。効果音はなしにし、映像の切り替えテンポとBGMのビートでリズムを作ってください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="17">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#18</span>
+        <span class="card-title">ステップ解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-off">字幕なし</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はステップ解説形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+各ステップに対応するリアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。映像の動きや表情だけで手順が伝わるよう、素材の選定にこだわってください。
+
+字幕も効果音もなしにし、映像とBGMだけで世界観を作り上げてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="18">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#19</span>
+        <span class="card-title">問いかけ・共感型</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成は問いかけ・共感型（「こんな悩みありませんか？」「実はこれが原因でした」という流れ）にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+冒頭でリアルな日本人が悩んでいるシーンの動画素材を使い、中盤・後半で解決策に関連する動画素材と[ジャンル]の背景動画素材をミックスしてください。
+
+字幕はありで、問いかけや共感ワードを1シーンにつき必ず1行のみ、大きく配置してください。BGMは冒頭を落ち着いたトーンにし、解決策の部分でアップテンポに切り替えてください。問いかけの文字が出るタイミングに合わせた効果音をつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="19">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#20</span>
+        <span class="card-title">問いかけ・共感型</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成は問いかけ・共感型にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+冒頭でリアルな日本人が悩んでいるシーンの動画素材を使い、中盤・後半で解決策に関連する動画素材と[ジャンル]の背景動画素材をミックスしてください。
+
+字幕はありで、問いかけや共感ワードを1シーンにつき必ず1行のみ、大きく配置してください。BGMは冒頭を落ち着いたトーン、解決策の部分でアップテンポに切り替えてください。効果音はなしにし、映像とBGMの変化で感情を動かしてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="20">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#21</span>
+        <span class="card-title">問いかけ・共感型</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成は問いかけ・共感型にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+冒頭でリアルな日本人が悩んでいるシーンの動画素材を使い、中盤・後半で解決策に関連する動画素材と[ジャンル]の背景動画素材をミックスしてください。
+
+字幕はありで、問いかけや共感ワードを1シーンにつき必ず1行のみ、大きく配置してください。BGMも効果音もなしにし、映像の切り替えテンポと字幕のメッセージ性だけで最後まで見せるサイレント動画にしてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="21">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#22</span>
+        <span class="card-title">問いかけ・共感型</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-off">字幕なし</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-person">日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成は問いかけ・共感型にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+冒頭でリアルな日本人が悩んでいるシーンの動画素材を使い、中盤・後半で解決策に関連する動画素材と[ジャンル]の背景動画素材をミックスしてください。映像の表情や動きだけで感情の変化が伝わるよう、素材の選定にこだわってください。
+
+字幕はなしにしてください。BGMは冒頭を落ち着いたトーン、解決策の部分でアップテンポに切り替え、シーン切り替え時の効果音もつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="22">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#23</span>
+        <span class="card-title">アバター解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-se">アバター</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材（近未来的・テック感・自然など、ジャンルに合わせた雰囲気）をミックスしてください。
+
+字幕はありで、アバターの発言内容を1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMは[ジャンル]の雰囲気に合うものをつけ、重要なキーワードが出るタイミングに合わせた効果音もつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="23">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#24</span>
+        <span class="card-title">アバター解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-se">アバター</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、アバターの発言内容を1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMは[ジャンル]の雰囲気に合うものをつけてください。効果音はなしにし、アバターの語りとBGMの一体感でおしゃれに仕上げてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="24">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#25</span>
+        <span class="card-title">アバター解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-se">アバター</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、アバターの発言内容を1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMはなしにし、シーン切り替え時の効果音や[ジャンル]に関連する環境音だけでリズムを作ってください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="25">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#26</span>
+        <span class="card-title">アバター解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-se">アバター</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、アバターの発言内容を1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMも効果音もなしにし、映像の切り替えテンポと字幕のメッセージ性だけで最後まで見せる、洗練されたサイレント動画にしてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="26">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#27</span>
+        <span class="card-title">アバター解説</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-off">字幕なし</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-se">アバター</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材をミックスしてください。アバターの表情や動きで内容が伝わるよう、アバターの演技に力を入れてください。
+
+字幕はなしにしてください。BGMは[ジャンル]の雰囲気に合うものをつけ、シーン切り替え時の効果音もつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="27">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#28</span>
+        <span class="card-title">アバター＋日本人ミックス</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-bgm">アバター＋日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話す動画素材とリアルな日本人の人物動画素材を交互にミックスしてください。アバターが解説し、日本人がその内容を実演するという構成にしてください。[ジャンル]に関連する背景動画素材もミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMは[ジャンル]の雰囲気に合うものをつけ、アバターと日本人が切り替わるタイミングに合わせた効果音もつけてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="28">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#29</span>
+        <span class="card-title">アバター＋日本人ミックス</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-jimaku">字幕あり</span>
+        <span class="tag tag-off">BGMなし</span>
+        <span class="tag tag-se">効果音あり</span>
+        <span class="tag tag-bgm">アバター＋日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話す動画素材とリアルな日本人の人物動画素材を交互にミックスしてください。アバターが解説し、日本人がその内容を実演するという構成にしてください。[ジャンル]に関連する背景動画素材もミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMはなしにし、アバターと日本人が切り替わるタイミングの効果音と[ジャンル]に関連する環境音だけでリズムを作ってください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="29">コピー</button>
+      </div>
+    </div><div class="card">
+      <div class="card-header">
+        <span class="card-number">#30</span>
+        <span class="card-title">アバター＋日本人ミックス</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-off">字幕なし</span>
+        <span class="tag tag-bgm">BGMあり</span>
+        <span class="tag tag-off">効果音なし</span>
+        <span class="tag tag-bgm">アバター＋日本人</span>
+      </div>
+      <div class="card-body"><p>Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話す動画素材とリアルな日本人の人物動画素材を交互にミックスしてください。アバターが解説し、日本人がその内容を実演するという構成にしてください。[ジャンル]に関連する背景動画素材もミックスしてください。映像の表情や動きだけで内容が伝わるよう、素材の選定にこだわってください。
+
+字幕も効果音もなしにし、映像とBGMだけで世界観を作り上げるシネマティックな動画にしてください。BGMは[ジャンル]の雰囲気に完全に合わせてください。</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="30">コピー</button>
+      </div>
+    </div></div>
+
+  <!-- Tips -->
+  <div class="tips" style="margin-top:24px">
+    <h2>プロンプトをより精度高く使うためのコツ</h2>
+    <ul>
+      <li><strong>色調・フィルター指定</strong>：「全体的にシネマティックなカラーグレーディングをかけてください」</li>
+      <li><strong>テキストデザイン指定</strong>：「字幕のフォントはゴシック体で、白文字に黒のドロップシャドウをつけてください」</li>
+      <li><strong>トランジション指定</strong>：「シーンの切り替えはスライドイン、ズームイン、フラッシュトランジションをランダムに使ってください」</li>
+      <li><strong>尺の指定</strong>：「全体の尺は15〜30秒以内に収めてください」</li>
+    </ul>
+  </div>
+</div>
+
+<div class="toast" id="toast">コピーしました！</div>
+
+<script>
+const patterns = [
+  {no:1, type:"シンプル解説", jimaku:"あり", bgm:"あり", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで中央または下部に配置してください。
+
+BGMは[ジャンル]の雰囲気に合うものをつけてください。シーン切り替えのタイミングに合わせた効果音もつけてください。`},
+
+  {no:2, type:"シンプル解説", jimaku:"あり", bgm:"あり", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。
+
+BGMは[ジャンル]の雰囲気に合うものをつけてください。効果音はなしにし、映像と音楽の一体感でおしゃれに仕上げてください。`},
+
+  {no:3, type:"シンプル解説", jimaku:"あり", bgm:"なし", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。
+
+BGMはなしにし、代わりにシーン切り替え時の効果音や[ジャンル]に関連する環境音を多用して、没入感のある動画にしてください。`},
+
+  {no:4, type:"シンプル解説", jimaku:"あり", bgm:"なし", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。
+
+BGMも効果音もなしにし、映像の切り替えテンポと字幕のメッセージ性だけで最後まで見せる、洗練されたサイレント動画にしてください。`},
+
+  {no:5, type:"シンプル解説", jimaku:"なし", bgm:"あり", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はなしにし、映像の美しさを最大限に引き出してください。
+
+BGMは[ジャンル]の雰囲気に合うものをつけ、シーン切り替えのタイミングに合わせた効果音もつけてください。`},
+
+  {no:6, type:"シンプル解説", jimaku:"なし", bgm:"あり", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材（[シーン内容]）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕も効果音もなしにし、映像とBGMだけで世界観を作り上げる、シネマティックなショートフィルム風の動画にしてください。BGMは[ジャンル]の雰囲気に完全に合わせてください。`},
+
+  {no:7, type:"ランキング形式", jimaku:"あり", bgm:"あり", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はランキング形式（例：「[ジャンル]のおすすめ3選」「やってはいけないこと5選」）にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。ランキングの順位が上がるごとに映像の迫力やスピードを上げてください。
+
+字幕はありで、ランキングの順位と内容を1シーンにつき必ず1行のみ、大きく配置してください。
+
+BGMはアップテンポなものをつけ、ランキング発表のタイミングに合わせたカウントダウン音やドラムロールなどの効果音を入れてください。`},
+
+  {no:8, type:"ランキング形式", jimaku:"あり", bgm:"あり", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はランキング形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、ランキングの順位と内容を1シーンにつき必ず1行のみ、大きく配置してください。
+
+BGMはアップテンポなものをつけてください。効果音はなしにし、映像の切り替えテンポとBGMのビートでリズムを作ってください。`},
+
+  {no:9, type:"ランキング形式", jimaku:"あり", bgm:"なし", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はランキング形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、ランキングの順位と内容を1シーンにつき必ず1行のみ、大きく配置してください。
+
+BGMはなしにし、ランキング発表のたびに「ピンポン」「ドーン」などの効果音だけで緊張感とテンポを演出してください。`},
+
+  {no:10, type:"ランキング形式", jimaku:"なし", bgm:"あり", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はランキング形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+リアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。映像の表情や動きだけでランキングの内容が伝わるよう、素材の選定にこだわってください。
+
+字幕はなしにしてください。BGMはアップテンポなものをつけ、シーン切り替えのタイミングに合わせた効果音もつけてください。`},
+
+  {no:11, type:"ビフォーアフター", jimaku:"あり", bgm:"あり", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はビフォーアフター形式（変化・成長・改善を見せる）にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+前半（ビフォー）はくすんだ色調・暗めの照明の動画素材を使い、後半（アフター）は明るく鮮やかな動画素材に切り替えて、視覚的なコントラストで変化を表現してください。リアルな日本人の人物動画素材と[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ配置してください。BGMは前半を落ち着いたトーン、後半をアップテンポに切り替えてください。ビフォーとアフターの切り替え時に「ドーン」という効果音を入れてください。`},
+
+  {no:12, type:"ビフォーアフター", jimaku:"あり", bgm:"あり", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はビフォーアフター形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+前半（ビフォー）は暗めの色調、後半（アフター）は明るく鮮やかな色調の動画素材を使い、視覚的なコントラストで変化を表現してください。リアルな日本人の人物動画素材と[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ配置してください。BGMは前半と後半でトーンを変えてください。効果音はなしにし、映像と音楽の変化だけで感情を動かしてください。`},
+
+  {no:13, type:"ビフォーアフター", jimaku:"あり", bgm:"なし", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はビフォーアフター形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+前半（ビフォー）は暗めの色調、後半（アフター）は明るく鮮やかな色調の動画素材を使い、視覚的なコントラストで変化を表現してください。リアルな日本人の人物動画素材と[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ配置してください。BGMも効果音もなしにし、映像の色調変化と字幕のメッセージ性だけで変化の大きさを伝えるサイレント動画にしてください。`},
+
+  {no:14, type:"ビフォーアフター", jimaku:"なし", bgm:"あり", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はビフォーアフター形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+前半（ビフォー）は暗めの色調、後半（アフター）は明るく鮮やかな色調の動画素材を使い、視覚的なコントラストで変化を表現してください。リアルな日本人の人物動画素材と[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕も効果音もなしにし、映像の変化とBGMのトーンの変化だけで感情を動かすシネマティックな動画にしてください。`},
+
+  {no:15, type:"ステップ解説", jimaku:"あり", bgm:"あり", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はステップ解説形式（STEP1・STEP2・STEP3…と手順を追って説明）にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+各ステップに対応するリアルな日本人の人物動画素材（作業・実演シーン）と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、各ステップの内容を1シーンにつき必ず1行のみ、大きく配置してください。BGMは軽快なものをつけ、次のステップに移るタイミングに合わせた「ポン」「ピコン」などの効果音をつけてください。`},
+
+  {no:16, type:"ステップ解説", jimaku:"あり", bgm:"なし", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はステップ解説形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+各ステップに対応するリアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、各ステップの内容を1シーンにつき必ず1行のみ、大きく配置してください。BGMはなしにし、ステップが進むたびに「ポン」「ピコン」などの効果音だけでリズムを作ってください。`},
+
+  {no:17, type:"ステップ解説", jimaku:"あり", bgm:"あり", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はステップ解説形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+各ステップに対応するリアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、各ステップの内容を1シーンにつき必ず1行のみ、大きく配置してください。BGMは軽快なものをつけてください。効果音はなしにし、映像の切り替えテンポとBGMのビートでリズムを作ってください。`},
+
+  {no:18, type:"ステップ解説", jimaku:"なし", bgm:"あり", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成はステップ解説形式にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+各ステップに対応するリアルな日本人の人物動画素材と、[ジャンル]に関連する背景動画素材をミックスしてください。映像の動きや表情だけで手順が伝わるよう、素材の選定にこだわってください。
+
+字幕も効果音もなしにし、映像とBGMだけで世界観を作り上げてください。`},
+
+  {no:19, type:"問いかけ・共感型", jimaku:"あり", bgm:"あり", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成は問いかけ・共感型（「こんな悩みありませんか？」「実はこれが原因でした」という流れ）にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+冒頭でリアルな日本人が悩んでいるシーンの動画素材を使い、中盤・後半で解決策に関連する動画素材と[ジャンル]の背景動画素材をミックスしてください。
+
+字幕はありで、問いかけや共感ワードを1シーンにつき必ず1行のみ、大きく配置してください。BGMは冒頭を落ち着いたトーンにし、解決策の部分でアップテンポに切り替えてください。問いかけの文字が出るタイミングに合わせた効果音をつけてください。`},
+
+  {no:20, type:"問いかけ・共感型", jimaku:"あり", bgm:"あり", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成は問いかけ・共感型にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+冒頭でリアルな日本人が悩んでいるシーンの動画素材を使い、中盤・後半で解決策に関連する動画素材と[ジャンル]の背景動画素材をミックスしてください。
+
+字幕はありで、問いかけや共感ワードを1シーンにつき必ず1行のみ、大きく配置してください。BGMは冒頭を落ち着いたトーン、解決策の部分でアップテンポに切り替えてください。効果音はなしにし、映像とBGMの変化で感情を動かしてください。`},
+
+  {no:21, type:"問いかけ・共感型", jimaku:"あり", bgm:"なし", se:"なし", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成は問いかけ・共感型にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+冒頭でリアルな日本人が悩んでいるシーンの動画素材を使い、中盤・後半で解決策に関連する動画素材と[ジャンル]の背景動画素材をミックスしてください。
+
+字幕はありで、問いかけや共感ワードを1シーンにつき必ず1行のみ、大きく配置してください。BGMも効果音もなしにし、映像の切り替えテンポと字幕のメッセージ性だけで最後まで見せるサイレント動画にしてください。`},
+
+  {no:22, type:"問いかけ・共感型", jimaku:"なし", bgm:"あり", se:"あり", person:"日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画の構成は問いかけ・共感型にしてください。テーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+冒頭でリアルな日本人が悩んでいるシーンの動画素材を使い、中盤・後半で解決策に関連する動画素材と[ジャンル]の背景動画素材をミックスしてください。映像の表情や動きだけで感情の変化が伝わるよう、素材の選定にこだわってください。
+
+字幕はなしにしてください。BGMは冒頭を落ち着いたトーン、解決策の部分でアップテンポに切り替え、シーン切り替え時の効果音もつけてください。`},
+
+  {no:23, type:"アバター解説", jimaku:"あり", bgm:"あり", se:"あり", person:"アバター",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材（近未来的・テック感・自然など、ジャンルに合わせた雰囲気）をミックスしてください。
+
+字幕はありで、アバターの発言内容を1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMは[ジャンル]の雰囲気に合うものをつけ、重要なキーワードが出るタイミングに合わせた効果音もつけてください。`},
+
+  {no:24, type:"アバター解説", jimaku:"あり", bgm:"あり", se:"なし", person:"アバター",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、アバターの発言内容を1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMは[ジャンル]の雰囲気に合うものをつけてください。効果音はなしにし、アバターの語りとBGMの一体感でおしゃれに仕上げてください。`},
+
+  {no:25, type:"アバター解説", jimaku:"あり", bgm:"なし", se:"あり", person:"アバター",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、アバターの発言内容を1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMはなしにし、シーン切り替え時の効果音や[ジャンル]に関連する環境音だけでリズムを作ってください。`},
+
+  {no:26, type:"アバター解説", jimaku:"あり", bgm:"なし", se:"なし", person:"アバター",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材をミックスしてください。
+
+字幕はありで、アバターの発言内容を1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMも効果音もなしにし、映像の切り替えテンポと字幕のメッセージ性だけで最後まで見せる、洗練されたサイレント動画にしてください。`},
+
+  {no:27, type:"アバター解説", jimaku:"なし", bgm:"あり", se:"あり", person:"アバター",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話している動画素材をメインに使い、[ジャンル]に関連する背景動画素材をミックスしてください。アバターの表情や動きで内容が伝わるよう、アバターの演技に力を入れてください。
+
+字幕はなしにしてください。BGMは[ジャンル]の雰囲気に合うものをつけ、シーン切り替え時の効果音もつけてください。`},
+
+  {no:28, type:"アバター＋日本人ミックス", jimaku:"あり", bgm:"あり", se:"あり", person:"アバター＋日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話す動画素材とリアルな日本人の人物動画素材を交互にミックスしてください。アバターが解説し、日本人がその内容を実演するという構成にしてください。[ジャンル]に関連する背景動画素材もミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMは[ジャンル]の雰囲気に合うものをつけ、アバターと日本人が切り替わるタイミングに合わせた効果音もつけてください。`},
+
+  {no:29, type:"アバター＋日本人ミックス", jimaku:"あり", bgm:"なし", se:"あり", person:"アバター＋日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話す動画素材とリアルな日本人の人物動画素材を交互にミックスしてください。アバターが解説し、日本人がその内容を実演するという構成にしてください。[ジャンル]に関連する背景動画素材もミックスしてください。
+
+字幕はありで、1シーンにつき必ず1行のみ、リール動画に適した大きめのサイズで配置してください。BGMはなしにし、アバターと日本人が切り替わるタイミングの効果音と[ジャンル]に関連する環境音だけでリズムを作ってください。`},
+
+  {no:30, type:"アバター＋日本人ミックス", jimaku:"なし", bgm:"あり", se:"なし", person:"アバター＋日本人",
+   prompt:`Instagramリール動画（縦型9:16）を作成してください。静止画は一切使わず、すべて動画素材を使用してください。1〜2秒おきにシーンや背景素材を切り替え、テンポよく視聴者が飽きない構成にしてください。
+
+動画のテーマは「[ジャンル]」で、内容は「[テーマ・タイトル]」です。
+
+自分のアバターが話す動画素材とリアルな日本人の人物動画素材を交互にミックスしてください。アバターが解説し、日本人がその内容を実演するという構成にしてください。[ジャンル]に関連する背景動画素材もミックスしてください。映像の表情や動きだけで内容が伝わるよう、素材の選定にこだわってください。
+
+字幕も効果音もなしにし、映像とBGMだけで世界観を作り上げるシネマティックな動画にしてください。BGMは[ジャンル]の雰囲気に完全に合わせてください。`}
+];
+
+// State
+const filters = {type:'all', jimaku:'all', bgm:'all', se:'all', person:'all'};
+
+// Render cards
+function renderCards() {
+  const container = document.getElementById('cards');
+  container.innerHTML = '';
+  let visibleCount = 0;
+
+  patterns.forEach(p => {
+    const visible =
+      (filters.type === 'all' || p.type === filters.type) &&
+      (filters.jimaku === 'all' || p.jimaku === filters.jimaku) &&
+      (filters.bgm === 'all' || p.bgm === filters.bgm) &&
+      (filters.se === 'all' || p.se === filters.se) &&
+      (filters.person === 'all' || p.person === filters.person);
+
+    if (visible) visibleCount++;
+
+    const card = document.createElement('div');
+    card.className = 'card' + (visible ? '' : ' hidden');
+    card.innerHTML = `
+      <div class="card-header">
+        <span class="card-number">#${p.no}</span>
+        <span class="card-title">${p.type}</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag ${p.jimaku==='あり'?'tag-jimaku':'tag-off'}">字幕${p.jimaku}</span>
+        <span class="tag ${p.bgm==='あり'?'tag-bgm':'tag-off'}">BGM${p.bgm}</span>
+        <span class="tag ${p.se==='あり'?'tag-se':'tag-off'}">効果音${p.se}</span>
+        <span class="tag ${p.person==='日本人'?'tag-person': p.person==='アバター'?'tag-se':'tag-bgm'}">${p.person}</span>
+      </div>
+      <div class="card-body"><p>${escapeHtml(p.prompt)}</p></div>
+      <div class="card-footer">
+        <button class="copy-btn" data-no="${p.no}">コピー</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  document.getElementById('count').textContent = visibleCount;
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filterKey = btn.dataset.filter;
+    const value = btn.dataset.value;
+    filters[filterKey] = value;
+    document.querySelectorAll(`.filter-btn[data-filter="${filterKey}"]`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards();
+  });
+});
+
+// Copy
+document.getElementById('cards').addEventListener('click', e => {
+  if (!e.target.classList.contains('copy-btn')) return;
+  const no = parseInt(e.target.dataset.no);
+  const p = patterns.find(x => x.no === no);
+  navigator.clipboard.writeText(p.prompt).then(() => {
+    e.target.textContent = 'コピー済み!';
+    e.target.classList.add('copied');
+    showToast();
+    setTimeout(() => {
+      e.target.textContent = 'コピー';
+      e.target.classList.remove('copied');
+    }, 2000);
+  });
+});
+
+function showToast() {
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+renderCards();
+</script>
+
+
+</body></html>
